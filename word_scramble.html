@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Scramble Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='word_scramble.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.3.5/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <body>
+    <div id="game-container">
+        <h2>Word Scramble</h2>
+        <img id="word-image" src="" alt="">
+        <p id="hint"></p>
+        <div id="scrambled-word"></div>
+        <div id="drop-area"></div>
+        <p id="message"></p>
+        <button id="next-btn" onclick="nextWord()" disabled>Next</button>
+        <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='word_scramble.js') }}"></script>
+</body>
+</html>

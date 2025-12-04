@@ -1,0 +1,71 @@
+body {
+    background-color: #dbe4ff; /* Soft Blue */
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.game-container {
+    background: linear-gradient(to right, #6a11cb, #2575fc); /* Purple to Blue */
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 60%;
+    margin: auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    font-size: 26px;
+}
+
+.instruction {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.sum-box {
+    background: white;
+    color: black;
+    padding: 15px;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 10px 0;
+}
+
+#question {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+input {
+    padding: 10px;
+    font-size: 18px;
+    width: 100px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: #ff922b; /* Orange */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #d9480f; /* Darker Orange */
+}
+
+.score, .timer {
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+#restart {
+    display: none;
+    margin-top: 15px;
+}

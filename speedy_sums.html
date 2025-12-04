@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speedy Sums</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='speedy_sums.css')}}">
+</head>
+<body>
+    <div class="game-container">
+        <h2>⚡ Speedy Sums ⚡</h2>
+        <p class="instruction">Solve as many sums as you can before time runs out!</p>
+        
+        <div class="sum-box">
+            <p id="question">3 + 5 = ?</p>
+            <input type="number" id="answer" placeholder="Your answer">
+            <button onclick="checkAnswer()">Submit</button>
+        </div>
+
+        <p class="score">Score: <span id="score">0</span></p>
+        <p class="timer">⏳ Time Left: <span id="time">30</span> sec</p>
+
+        <button id="restart" onclick="startGame()">Restart Game</button>
+    </div>
+
+  
+    <script src="{{ url_for('static', filename='speedy_sums.js') }}"></script>
+</body>
+</html>

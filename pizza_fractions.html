@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Fractions</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='pizza_fractions.css')}}">
+</head>
+<body>
+    <div class="game-container">
+        <h2>🍕 Pizza Fractions 🍕</h2>
+        <p class="instruction">How much of the pizza is left? Select the correct fraction!</p>
+
+        <div class="pizza-box">
+            <img id="pizza-image" src="" alt="Pizza Fraction">
+        </div>
+
+        <div class="options">
+            <button id="option1" onclick="checkAnswer(1)"></button>
+            <button id="option2" onclick="checkAnswer(2)"></button>
+            <button id="option3" onclick="checkAnswer(3)"></button>
+        </div>
+
+        <p id="feedback" class="feedback"></p>
+        <p class="score">Score: <span id="score">0</span></p>
+        <button id="restart" onclick="startGame()">Restart Game</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='pizza_fractions.js') }}"></script>
+</body>
+</html>

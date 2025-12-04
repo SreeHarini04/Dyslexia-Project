@@ -1,0 +1,61 @@
+body {
+    background-color: #ffeb99;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.game-container {
+    margin-top: 50px;
+}
+
+.game-area {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 20px;
+}
+
+.letters-container, .words-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.letter, .word-slot {
+    width: 120px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: grab;
+}
+
+.letter {
+    background-color: #ff6f61;
+    color: white;
+    border: 2px solid #ff3b30;
+}
+
+.word-slot {
+    background-color: #66bb6a;
+    border: 2px dashed black;
+    width: 180px;
+}
+
+.word-slot.filled {
+    background-color: #4caf50;
+    color: white;
+    font-weight: bold;
+}
+
+.correct {
+    animation: bounce 0.5s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}

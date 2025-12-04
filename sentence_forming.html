@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentence Forming Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='sentence_forming.css') }}">
+</head>
+<body>
+    <div class="game-container">
+        <h1>📝 Sentence Forming Game</h1>
+        <p>Drag the words into the correct order!</p>
+        
+        <div id="word-bank" class="word-bank"></div>
+        <div id="drop-area" class="drop-area"></div>
+        
+        <button id="check-btn" disabled>Check Answer</button>
+        <p id="message"></p>
+        
+        <button id="next-btn">Next Sentence</button>
+    </div>
+
+    <audio id="correct-sound" src="sounds/correct.mp3"></audio>
+    <audio id="wrong-sound" src="sounds/wrong.mp3"></audio>
+
+    <script src="{{ url_for('static', filename='sentence_forming.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container text-center">
+    <h2 class="mt-4">Choose a Game to Improve Reading Skills</h2>
+    <p class="subtitle">Select a game to begin learning in a fun way!</p>
+
+    <div class="row justify-content-center">
+        <!-- Story -->
+        <div class="col-md-4">
+            <a href="{{ url_for('story') }}" class="game-card">
+                <div class="card shadow p-3">
+                    <img src="{{ url_for('static', filename='story.jpg') }}" alt="Word Scramble" class="card-img-top">
+                    <h4>Story Writing</h4>
+                </div>
+            </a>
+        </div>
+
+        <!-- Word Detective -->
+        <div class="col-md-4">
+            <a href="{{ url_for('word_detective') }}" class="game-card">
+                <div class="card shadow p-3">
+                    <img src="{{ url_for('static', filename='detective.jpg') }}" alt="Letter Matching" class="card-img-top">
+                    <h4>Word Detective</h4>
+                </div>
+            </a>
+        </div>
+
+        <!-- Speedy Sums -->
+        <div class="col-md-4">
+            <a href="{{ url_for('speedy_sums') }}" class="game-card">
+                <div class="card shadow p-3">
+                    <img src="{{ url_for('static', filename='sum.jpg') }}" alt="Memory Game" class="card-img-top">
+                    <h4>Speedy Sums</h4>
+                </div>
+            </a>
+        </div>
+
+        <!-- Word Search -->
+        <div class="col-md-4">
+            <a href="{{ url_for('word_search') }}" class="game-card">
+                <div class="card shadow p-3">
+                    <img src="{{ url_for('static', filename='ws.jpg') }}" alt="Word Search" class="card-img-top">
+                    <h4>Word Search</h4>
+                </div>
+            </a>
+        </div>
+
+        <!-- Sentence Forming -->
+        <div class="col-md-4">
+            <a href="{{ url_for('sentence_forming') }}" class="game-card">
+                <div class="card shadow p-3">
+                    <img src="{{ url_for('static', filename='sf.jpg') }}" alt="Sentence Forming" class="card-img-top">
+                    <h4>Sentence Forming</h4>
+                </div>
+            </a>
+        </div>
+
+        <!-- Pizza Fractions -->
+        <div class="col-md-4">
+            <a href="{{ url_for('pizza_fractions') }}" class="game-card">
+                <div class="card shadow p-3">
+                    <img src="{{ url_for('static', filename='pizza.jpg') }}" alt="Letter Sound Match" class="card-img-top">
+                    <h4>Pizza Fractions</h4>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Background Gradient */
+    body {
+        background: linear-gradient(to right, #4A90E2, #8E44AD);
+        color: white;
+        font-family: 'Arial', sans-serif;
+    }
+
+    /* Centered Page Content */
+    .container {
+        margin-top: 5px;
+        padding: 0px;
+        border-radius: 10px;
+    }
+
+    /* Subtitle */
+    .subtitle {
+        font-size: 1.2rem;
+        color: #dcdcdc;
+        margin-bottom: 10px;
+    }
+
+    /* Game Cards */
+    .game-card {
+        text-decoration: none;
+        color: white;
+        display: block;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .game-card:hover {
+        transform: scale(1.05);
+    }
+
+    /* Card Styles */
+    .card {
+        border-radius: 10px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        padding: 15px;
+        transition: 0.3s;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .card:hover {
+        background: rgba(255, 255, 255, 0.3);
+        box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Game Images */
+    .card-img-top {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 1px;
+    
+    /* Add Background Color */
+    background: linear-gradient(135deg, #6a11cb, #2575fc); /* Blue-Purple Gradient */
+    padding: 10px; /* Ensure image doesn't touch edges */
+}
+    /* Game Titles */
+    h4 {
+        font-weight: bold;
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}

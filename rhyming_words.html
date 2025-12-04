@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhyming Words Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='rhyming_words.css') }}">
+
+</head>
+<body>
+    <div class="game-container">
+        <h2>🎵 Rhyming Words Game</h2>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <p id="question">Which word rhymes with <strong>...</strong>?</p>
+
+        <div class="options">
+            <button id="option1" onclick="checkAnswer(1)"></button>
+            <button id="option2" onclick="checkAnswer(2)"></button>
+        </div>
+
+        <p id="feedback" class="feedback"></p>
+        <p class="score">Score: <span id="score">0</span></p>
+    </div>
+
+    <script src="{{ url_for('static', filename='rhyming_words.js') }}"></script>
+</body>
+</html>

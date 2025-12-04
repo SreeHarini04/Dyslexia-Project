@@ -1,0 +1,87 @@
+body {
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    text-align: center;
+    background-color: #FAF3DD; /* Light pastel yellow */
+}
+
+#game-container {
+    width: 90%;
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    background: #FFD3B6; /* Soft peach */
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border: 5px solid #FF9A8B; /* Warm pink */
+}
+
+h1 {
+    color: #F76C6C; /* Soft red */
+}
+
+#instruction {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+    margin: 20px auto;
+    justify-content: center;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    background: #FFEB99; /* Soft yellow */
+    color: #333;
+    border-radius: 5px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+}
+
+.cell.selected {
+    background: #A5DD9B; /* Green when selected */
+    color: white;
+}
+
+.cell.found {
+    background: #FFB6C1; /* Light pink for found words */
+    color: white;
+}
+
+#word-list {
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#message {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+}
+
+#restart-btn {
+    padding: 12px;
+    margin-top: 10px;
+    background: #4CAF50;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#restart-btn:hover {
+    background: #388E3C;
+}

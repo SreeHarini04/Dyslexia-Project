@@ -1,0 +1,113 @@
+body {
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    text-align: center;
+    background-color: #B3E5FC; /* Light Blue */
+}
+
+#game-container {
+    margin: auto;
+    width: 80%;
+    max-width: 500px;
+    padding: 20px;
+    background: #FFEB3B; /* Bright Yellow */
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border: 5px solid #FF9800; /* Orange Border */
+}
+
+#word-image {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+#scrambled-word, #drop-area {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.letter {
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 24px;
+    text-align: center;
+    background: #FF4081; /* Pink */
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: grab;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.letter:hover {
+    transform: scale(1.1);
+}
+
+.drop-slot {
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 24px;
+    text-align: center;
+    background: #FFF176; /* Light Yellow */
+    color: #333;
+    border-radius: 10px;
+    border: 3px dashed #FF9800; /* Orange */
+    transition: background 0.3s;
+}
+
+.highlight-drop {
+    border-color: #4CAF50; /* Green */
+    background: #C8E6C9; /* Light Green */
+}
+
+#progress-bar-container {
+    width: 100%;
+    background: #ddd;
+    height: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #FF9800;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF4081, #FFEB3B, #4CAF50, #2196F3); /* Rainbow */
+    transition: width 0.5s;
+}
+
+#message {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 15px;
+    color: #333;
+}
+
+#next-btn {
+    padding: 12px;
+    margin-top: 10px;
+    background: #4CAF50; /* Green */
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+#next-btn:hover {
+    background: #388E3C; /* Darker Green */
+}
+
+#next-btn:disabled {
+    background: gray;
+    cursor: not-allowed;
+}

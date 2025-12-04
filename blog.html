@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Section</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            color: #333;
+            text-align: center;
+            padding: 30px;
+        }
+        .blog-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px;
+            scroll-snap-type: x mandatory;
+        }
+        .blog-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            min-width: 300px;
+            max-width: 320px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            scroll-snap-align: start;
+        }
+        .blog-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .blog-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .read-more {
+            background: #6a11cb;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .read-more:hover {
+            background: #2575fc;
+        }
+        .carousel-buttons {
+            margin-top: 15px;
+        }
+        .prev, .next {
+            background: #333;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+            border-radius: 5px;
+        }
+        .prev:hover, .next:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <h2>Latest from Our Blog</h2>
+    <div class="blog-container" id="blogCarousel">
+        <div class="blog-card">
+            <div class="blog-title">Understanding Dyslexia: Signs & Support</div>
+            <div class="blog-desc">Learn about common signs of dyslexia, its challenges, and how personalized support can help.</div>
+            <a href="#" class="read-more">Read More →</a>
+        </div>
+        <div class="blog-card">
+            <div class="blog-title">How AI is Changing Dyslexia Detection</div>
+            <div class="blog-desc">Discover how machine learning helps in early dyslexia screening and personalized learning.</div>
+            <a href="#" class="read-more">Read More →</a>
+        </div>
+        <div class="blog-card">
+            <div class="blog-title">Gamification: Making Learning Fun</div>
+            <div class="blog-desc">Explore how interactive games and rewards improve reading skills for dyslexic students.</div>
+            <a href="#" class="read-more">Read More →</a>
+        </div>
+        <div class="blog-card">
+            <div class="blog-title">Importance of Early Dyslexia Screening</div>
+            <div class="blog-desc">Early diagnosis allows better interventions. Learn how timely screening benefits children.</div>
+            <a href="#" class="read-more">Read More →</a>
+        </div>
+    </div>
+    
+    <div class="carousel-buttons">
+        <button class="prev" onclick="scrollBlog(-1)">←</button>
+        <button class="next" onclick="scrollBlog(1)">→</button>
+    </div>
+    
+    <script>
+        function scrollBlog(direction) {
+            const container = document.getElementById("blogCarousel");
+            const scrollAmount = 320;
+            container.scrollBy({ left: direction * scrollAmount, behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>

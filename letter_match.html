@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter Matching Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='letter_match.css') }}">
+</head>
+<body>
+
+    <div class="game-container">
+        <h2>Letter Matching Game</h2>
+        <p>Drag each letter to the correct word that starts with it!</p>
+
+        <div class="game-area">
+            <div class="letters-container" id="letters"></div>
+            <div class="words-container" id="words"></div>
+        </div>
+
+        <p id="message"></p>
+        <button onclick="resetGame()">🔄 Try Again</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='letter_match.js') }}"></script>
+</body>
+</html>

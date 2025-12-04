@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Matching Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='memory_game.css') }}">
+</head>
+<body>
+
+    <h2>Memory Matching Game</h2>
+    <p>Match the words with their corresponding images!</p>
+    
+    <div id="game-board"></div>
+
+    <p id="message"></p>
+    
+    <button onclick="restartGame()">Restart Game 🔄</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <script src="{{ url_for('static', filename='memory_game.js') }}"></script>
+</body>
+</html>
+

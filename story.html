@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Creator Game</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='story.css') }}">
+</head>
+<body>
+    <div class="game-container">
+        <h1>📖 Story Creator</h1>
+        <p id="story">Once upon a time...</p>
+
+        <div id="choices" class="choices">
+            <!-- Choices will be added dynamically -->
+        </div>
+
+        <button id="restart" onclick="restartGame()">🔄 Restart</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='story.js') }}"></script>
+
+</body>
+</html>

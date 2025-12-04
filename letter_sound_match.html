@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter Sound Match Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='letter_sound_match.css') }}">
+</head>
+<body>
+    <h1>🔠 Letter Sound Match Game 🎵</h1>
+    <p>Drag the letters to the correct image and click a letter to hear its sound.</p>
+
+    <div id="letters">
+        <div class="letter" draggable="true" data-letter="A">A</div>
+        <div class="letter" draggable="true" data-letter="B">B</div>
+        <div class="letter" draggable="true" data-letter="C">C</div>
+    </div>
+
+    <div id="images">
+        <div class="drop-zone" data-letter="A">
+            <img src="apple.jpeg" alt="Apple (A)">
+        </div>
+        <div class="drop-zone" data-letter="B">
+            <img src="ball.jpeg" alt="Ball (B)">
+        </div>
+        <div class="drop-zone" data-letter="C">
+            <img src="cat.jpeg" alt="Cat (C)">
+        </div>
+    </div>
+
+    <p id="message"></p>
+
+    <audio id="correct-sound" src="correct.mp3"></audio>
+    <audio id="wrong-sound" src="wrong.mp3"></audio>
+    <script src="{{ url_for('static', filename='letter_sound_match.js') }}"></script>
+</body>
+</html>

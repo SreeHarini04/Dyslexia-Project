@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Full-Screen Background */
+    body {
+        background-image: url("{{ url_for('static', filename='avatar.jpg') }}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Overlay for readability */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5); /* Dark overlay for contrast */
+        z-index: -1;
+    }
+
+    /* Centered Test Container */
+    .test-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 5px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .progress-bar {
+        height: 10px;
+        width: 0%;
+        background: #6a0dad;
+        transition: width 0.5s ease-in-out;
+    }
+
+    /* Questions Styling */
+    .question {
+        display: none;
+    }
+
+    .question.active {
+        display: block;
+    }
+
+    /* Answer Options */
+    .options label {
+        display: block;
+        margin: 10px 0;
+        background: rgba(255, 255, 255, 0.3);
+        padding: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .options label:hover {
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        margin: 5px;
+        font-size: 16px;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        color: white;
+    }
+</style>
+
+<div class="container">
+    <div class="test-container">
+        <!-- Header -->
+        <div class="header">
+            <h2>Dyslexia Test</h2>
+            <p>Answer the questions below to help assess potential dyslexia symptoms.</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Form Starts Here -->
+        <form method="POST" id="dyslexiaTestForm">
+            <div class="question-container">
+                {% for i in range(1, 16) %}
+                <div class="question {% if i == 1 %}active{% endif %}" id="q{{ i }}">
+                    <label class="form-label">
+                        <i class="fa-solid fa-question-circle"></i> {{ i }}) {{ questions[i-1] }}
+                    </label>
+
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q{{ i }}" value="easy" required> 😊 Easy</label>
+                        <label class="option"><input type="radio" name="q{{ i }}" value="difficult"> 😟 Difficult</label>
+                    </div>
+
+                    <div class="navigation">
+                        {% if i > 1 %}
+                        <button type="button" class="btn btn-secondary prev" data-prev="q{{ i-1 }}">⬅️ Previous</button>
+                        {% endif %}
+                        {% if i < 15 %}
+                        <button type="button" class="btn btn-primary next" data-next="q{{ i+1 }}">Next ➡️</button>
+                        {% else %}
+                        <button type="submit" class="btn btn-success">Submit ✅</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- JavaScript for Navigation & Progress Bar -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const questions = document.querySelectorAll(".question");
+        const nextButtons = document.querySelectorAll(".next");
+        const prevButtons = document.querySelectorAll(".prev");
+        const progressBar = document.getElementById("progressBar");
+
+        function updateProgress(current) {
+            let progress = ((current / 15) * 100) + "%";
+            progressBar.style.width = progress;
+        }
+
+        nextButtons.forEach(button => {
+            button.addEventListener("click", function () {
+                let current = document.querySelector(".question.active");
+                let nextId = this.getAttribute("data-next");
+                let next = document.getElementById(nextId);
+
+                current.classList.remove("active");
+                next.classList.add("active");
+
+                updateProgress(parseInt(nextId.substring(1)));
+            });
+        });
+
+        prevButtons.forEach(button => {
+            button.addEventListener("click", function () {
+                let current = document.querySelector(".question.active");
+                let prevId = this.getAttribute("data-prev");
+                let prev = document.getElementById(prevId);
+
+                current.classList.remove("active");
+                prev.classList.add("active");
+
+                updateProgress(parseInt(prevId.substring(1)));
+            });
+        });
+
+        updateProgress(1); // Initial progress
+    });
+</script>
+
+{% endblock %}

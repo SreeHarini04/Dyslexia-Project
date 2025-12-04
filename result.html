@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Full-Screen Background */
+    body {
+        background: linear-gradient(to right, #6a11cb, #2575fc);
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    /* Centered Result Container */
+    .result-container {
+        max-width: 500px;
+        margin: 100px auto;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Animated Fade-in Effect */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Illustration Styling */
+    .result-image {
+        width: 150px;
+        display: block;
+        margin: 20px auto;
+    }
+
+    /* Messages */
+    .text-danger {
+        color: #ff4d4d;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .text-success {
+        color: #4caf50;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    /* Button Styling */
+    .btn-primary {
+        background-color: #ffcc00;
+        color: black;
+        font-weight: bold;
+        padding: 10px 20px;
+        border-radius: 8px;
+        display: block;
+        text-decoration: none;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #ffdb4d;
+        transform: scale(1.05);
+    }
+</style>
+<div class="container">
+    <div class="result-container">
+        <h2>Your Dyslexia Test Result</h2>
+        
+        <img src="{{ url_for('static', filename=image_filename) }}" alt="{{ risk_level }}" class="result-image">
+
+        <p class="{{ alert_class }}">{{ message }}</p>
+        
+        <a href="{{ game_url }}" class="btn-primary">🎮 Play Games</a>
+    </div>
+</div>
+
+
+{% endblock %}

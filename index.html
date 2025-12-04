@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyslexia Learning Platform</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles1.css') }}">
+
+    <style>
+        /* Background Animation */
+        @keyframes bgAnimation {
+            0% { background-color: #6a0dad; }
+            50% { background-color: #0000FF; }
+            100% { background-color: #6a0dad; }
+        }
+
+        body {
+            animation: bgAnimation 10s infinite alternate;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Floating Animation */
+        @keyframes floatAnimation {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .animated-image {
+            width: 100%;
+            max-width: 400px;
+            display: block;
+            animation: floatAnimation 3s infinite ease-in-out;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: #6a0dad;
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+            font-size: 18px;
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+        }
+
+        .nav-link:hover {
+            color: #ffcc00 !important;
+        }
+
+        /* Content Layout */
+        .content-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 50px;
+        }
+
+        .text-content {
+            max-width: 50%;
+        }
+
+        .image-content {
+            max-width: 50%;
+            text-align: right;
+        }
+
+        /* GIFs */
+        .gif-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .content-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .text-content, .image-content {
+                max-width: 100%;
+                text-align: center;
+            }
+        }
+       .carousel-item img {
+        width: 100%;           /* Ensures full width */
+        height: 400px;         /* Adjust height for a better fit */
+        object-fit: cover;     /* Crops the image to perfectly fill the carousel */
+    }
+
+
+    /* Responsive height for mobile screens */
+    @media (max-width: 768px) {
+        .carousel-item img {
+            height: 300px;      /* Reduce height on smaller screens */
+        }
+    }
+
+      </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img src="{{ url_for('static', filename='logo.jpg') }}" alt="LexiPlay Logo" height="40">LexiPlay</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}"><i class="fa-solid fa-sign-in-alt"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('signup') }}"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#1"><i class="fa-solid fa-book"></i> Dyslexia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#2"><i class="fa-solid fa-newspaper"></i> Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#3"><i class="fa-solid fa-gears"></i> How it works</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Section -->
+    <div class="container content-section">
+        <div class="text-content">
+            <h2>Welcome to the Dyslexia Learning Platform</h2>
+            <p>Empowering individuals with dyslexia through personalized learning tools and support.</p>
+        </div>
+
+        <div class="image-content">
+            <img src="{{ url_for('static', filename='img1.jpeg') }}" alt="Dyslexia Learning" class="animated-image">
+        </div>
+    </div>
+
+    <!-- Dyslexia Section -->
+    <div class="container" id="1">
+         <div class="row d-flex align-items-center">
+         <!-- GIF on the Left -->
+            <div class="col-md-6 text-center">
+            <img src="{{ url_for('static', filename='gif1.gif') }}" alt="Learning GIF" class="animated-image img-fluid">
+            </div>
+    <!-- Text on the Right -->
+         <div class="col-md-6 text-end">
+            <h2><i class="fa-solid fa-book"></i> What is Dyslexia?</h2>
+            <p>
+                Dyslexia is a learning disorder that affects reading and language processing.
+                <br> Common symptoms include difficulty with spelling, phonetics, and reading fluency.
+            </p>
+        </div>
+        </div>
+    </div>
+
+ <!-- Blog Section with Dyslexia-Focused Carousel -->
+<section class="container-fluid text-center my-5 px-0" id="blog">
+    <h2><i class="fa-solid fa-newspaper"></i> Dyslexia Blog</h2>
+    <p>Discover the latest research, strategies, and insights about dyslexia.</p>
+
+    <!-- Bootstrap Carousel -->
+    <div id="blogCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="hover">
+        <div class="carousel-inner">
+            <!-- Slide 1: Understanding Dyslexia -->
+            <div class="carousel-item active">
+                <img src="{{ url_for('static', filename='images/blog1.jpg') }}" class="d-block w-100" alt="Understanding Dyslexia">
+                <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+                    <h5>Understanding Dyslexia</h5>
+                    <p>Learn about the signs, causes, and early interventions.</p>
+                    <a href="blog/understanding-dyslexia" class="btn btn-primary btn-sm">Read More</a>
+                </div>
+            </div>
+
+            <!-- Slide 2: Early Signs & Diagnosis -->
+            <div class="carousel-item">
+                <img src="{{ url_for('static', filename='images/blog2.jpg') }}" class="d-block w-100" alt="Signs & Diagnosis">
+                <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+                    <h5>Signs & Diagnosis</h5>
+                    <p>How to recognize dyslexia in children and adults.</p>
+                    <a href="blog/dyslexia-signs-diagnosis" class="btn btn-primary btn-sm">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Slide 3: Effective Learning Strategies -->
+            <div class="carousel-item">
+                <img src="{{ url_for('static', filename='images/blog3.jpg') }}" class="d-block w-100" alt="Learning Strategies">
+                <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+                    <h5>Learning Strategies</h5>
+                    <p>Explore practical techniques to improve reading and comprehension.</p>
+                    <a href="blog/dyslexia-learning-techniques" class="btn btn-primary btn-sm">Discover More</a>
+                </div>
+            </div>
+
+            <!-- Slide 4: Assistive Technology -->
+            <div class="carousel-item">
+                <img src="{{ url_for('static', filename='images/blog4.jpg') }}" class="d-block w-100" alt="Assistive Technology">
+                <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+                    <h5>Assistive Technology</h5>
+                    <p>Discover apps and tools designed to support dyslexic learners.</p>
+                    <a href="blog/dyslexia-tech-tools" class="btn btn-primary btn-sm">See Tools</a>
+                </div>
+            </div>
+
+            <!-- Slide 5: Parent & Teacher Support -->
+            <div class="carousel-item">
+                <img src="{{ url_for('static', filename='images/blog5.jpg') }}" class="d-block w-100" alt="Parent & Teacher Support">
+                <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+                    <h5>Support for Parents & Teachers</h5>
+                    <p>Learn how to help dyslexic learners succeed.</p>
+                    <a href="blog/dyslexia-support" class="btn btn-primary btn-sm">Get Support</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#blogCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#blogCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+        </button>
+    </div>
+</section>
+
+    <!-- How it Works -->
+    <div class="container text-center" id="3">
+        <h2><i class="fa-solid fa-gears"></i> How it Works</h2>
+        <p>
+            Our AI-powered platform provides a personalized learning experience for individuals with dyslexia. Using advanced machine learning algorithms, real-time feedback, and engaging interactive exercises, we make learning more accessible and effective.
+        </p>
+        <div class="row">
+            <div class="col-md-4">
+                <i class="fa-solid fa-brain fa-3x"></i>
+                <h4>Step 1: Take the Dyslexia Test</h4>
+                <p>Start by answering a series of carefully designed questions that assess reading patterns and cognitive processing.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="fa-solid fa-chart-line fa-3x"></i>
+                <h4>Step 2: Get AI-Powered Insights</h4>
+                <p>Our intelligent system analyzes responses and provides an accurate dyslexia risk assessment based on scientific models.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="fa-solid fa-gamepad fa-3x"></i>
+                <h4>Step 3: Personalized Learning</h4>
+                <p>Receive tailored learning exercises, engaging games, and interactive activities that strengthen reading and comprehension skills.</p>
+            </div>
+        </div>
+        <div class="gif-container mt-4">
+            <img src="{{ url_for('static', filename='how it works.jpg') }}" alt="How It Works GIF">
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

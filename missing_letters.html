@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missing Letters Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='missing_letters.css') }}">
+</head>
+<body>
+    <div class="game-container">
+        <h2>🔤 Missing Letters Game</h2>
+        <p id="word-display">_</p>
+        
+        <div class="options">
+            <button id="option1" onclick="checkAnswer(1)"></button>
+            <button id="option2" onclick="checkAnswer(2)"></button>
+            <button id="option3" onclick="checkAnswer(3)"></button>
+        </div>
+
+        <p id="feedback" class="feedback"></p>
+        <p class="score">Score: <span id="score">0</span></p>
+    </div>
+
+    <script src="{{ url_for('static', filename='missing_letters.js') }}"></script>
+
+</body>
+</html>

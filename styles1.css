@@ -1,0 +1,62 @@
+/* Navbar Styles */
+.navbar {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 5px 15px; /* Reduce padding */
+    height: 50px; /* Reduce height */
+}
+
+/* Navbar Brand (Logo or Title) */
+.navbar-brand {
+    font-size: 18px; /* Adjust font size */
+    padding: 0;
+    margin: 0;
+    line-height: 50px; /* Align text */
+}
+
+/* Navbar Links */
+.navbar-nav .nav-item {
+    padding: 0 10px;
+}
+
+.navbar-brand img {
+    height: 40px; /* Adjust size as needed */
+    width: 40px; /* Ensure it's a perfect circle */
+    margin-right: 8px; /* Add space between logo and text */
+    vertical-align: middle; /* Align with text */
+    border-radius: 50%; /* Makes it a circle */
+    object-fit: cover; /* Ensures the image fills the circular shape */
+}
+
+.navbar-nav .nav-link {
+    font-size: 16px;
+    line-height: 50px; /* Align links vertically */
+    padding: 0px 10px;
+}
+
+/* Reduce Dropdown Size (if needed) */
+.dropdown-menu {
+    font-size: 14px;
+}
+
+/* Make the logo circular */
+.logo {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+}
+
+/* Navbar link styling */
+.navbar-nav .nav-link {
+    font-size: 18px;
+    padding: 10px 15px;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+}
+
